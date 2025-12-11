@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/image">
+        <file>images.jpeg</file>
+        <file>img.jpg</file>
+        <file>logo-2line-wide-address-1-300x248.jpg</file>
+        <file>logo.jpg</file>
+    </qresource>
+</RCC>

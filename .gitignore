@@ -1,0 +1,11 @@
+build*/
+*.o
+*.obj
+*.user
+*.pro.user
+*.qmake.stash
+*.log
+*.tmp
+*.db-shm
+*.db-wal
+.DS_Store

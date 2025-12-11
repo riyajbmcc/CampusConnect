@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ----- Main window background ----- */
+QMainWindow#MainWindow {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #f5f7fb,
+        stop:1 #e3e7f0
+    );
+}
+
+/* ----- Title &quot;HOME / INBOX / ...&quot; ----- */
+QLabel#labelTitle {
+    font-family: &quot;Georgia&quot;;
+    font-weight: 700;
+    font-size: 20pt;
+    color: #333333;
+    padding: 12px 20px;
+}
+
+/* ----- Posts / Inbox list ----- */
+QListWidget#listWidgetPosts {
+    background: #ffffff;
+    border: 1px solid #d0d4dd;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 0 24px 16px 24px; /* left/right space inside window */
+}
+
+/* Each row in the list */
+QListWidget#listWidgetPosts::item {
+    padding: 6px 4px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Selected row */
+QListWidget#listWidgetPosts::item:selected {
+    background: #dbe6ff;
+    color: #000000;
+}
+
+/* ----- Bottom navigation buttons ----- */
+QPushButton#btnHome,
+QPushButton#btnNewPost,
+QPushButton#btnNotifications,
+QPushButton#btnInbox {
+    background-color: #ffffff;
+    border: 1px solid #d0d4dd;
+    border-radius: 16px;
+    padding: 6px 18px;
+    font-size: 10pt;
+}
+
+/* Hover effect */
+QPushButton#btnHome:hover,
+QPushButton#btnNewPost:hover,
+QPushButton#btnNotifications:hover,
+QPushButton#btnInbox:hover {
+    background-color: #eef2fb;
+}
+
+/* Pressed / checked (you can set Home as checkable if you like) */
+QPushButton#btnHome:pressed,
+QPushButton#btnNewPost:pressed,
+QPushButton#btnNotifications:pressed,
+QPushButton#btnInbox:pressed {
+    background-color: #ccd6f6;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #e6f0ff,
+        stop:1 #f7fbff
+    );
+}
+</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="labelTitle">
+      <property name="font">
+       <font>
+        <family>Georgia</family>
+        <pointsize>-1</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#labelTitle {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1f2933;
+}
+</string>
+      </property>
+      <property name="text">
+       <string>HOME</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="scrollAreaPosts">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="postsContainer">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>769</width>
+         <height>321</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QWidget#postsContainer {
+    background: rgba(255, 255, 255, 240);
+    border-radius: 12px;
+    border: 1px solid #d0d7e2;
+}
+
+QWidget#postsContainer QListWidget {
+    border: none;
+    background: transparent;
+}
+</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QWidget" name="postTemplate1" native="true">
+          <property name="enabled">
+           <bool>true</bool>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">styleSheet: &quot;background: transparent;&quot;
+</string>
+          </property>
+          <widget class="QListWidget" name="listWidgetPosts">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="geometry">
+            <rect>
+             <x>-10</x>
+             <y>-10</y>
+             <width>781</width>
+             <height>351</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QListWidget#listWidgetPosts {
+    outline: none;
+    background: transparent;
+    padding: 8px 12px;
+}
+
+QListWidget#listWidgetPosts::item {
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+}
+
+QListWidget#listWidgetPosts::item:selected {
+    background: #e0ecff;
+    color: #111827;
+}
+</string>
+           </property>
+           <property name="isWrapping" stdset="0">
+            <bool>false</bool>
+           </property>
+           <property name="resizeMode">
+            <enum>QListView::ResizeMode::Adjust</enum>
+           </property>
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <property name="uniformItemSizes">
+            <bool>false</bool>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+          <widget class="QWidget" name="">
+           <property name="geometry">
+            <rect>
+             <x>470</x>
+             <y>280</y>
+             <width>281</width>
+             <height>32</height>
+            </rect>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <item>
+             <widget class="QPushButton" name="btnDeletePost">
+              <property name="text">
+               <string>Delete Post</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnMessageAuthor">
+              <property name="text">
+               <string>Message </string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnReply">
+              <property name="enabled">
+               <bool>true</bool>
+              </property>
+              <property name="text">
+               <string>Reply</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="bottomBar" native="true">
+      <property name="styleSheet">
+       <string notr="true">QWidget#bottomBar {
+    background: rgba(255, 255, 255, 220);
+    border-top: 1px solid #d0d0d0;
+}
+
+QWidget#bottomBar QPushButton {
+    min-width: 110px;
+    min-height: 32px;
+    border-radius: 16px;
+    border: 1px solid #d0d0d0;
+    background: #f3f3f3;
+    font-weight: 500;
+    padding: 4px 10px;
+}
+
+QWidget#bottomBar QPushButton:hover {
+    background: #e9f1ff;
+}
+
+QWidget#bottomBar QPushButton:pressed {
+    background: #d7e5ff;
+}
+
+QWidget#bottomBar QPushButton:checked {
+    background: #3366ff;
+    color: white;
+    border-color: #2950c7;
+}
+</string>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QPushButton" name="btnHome">
+           <property name="text">
+            <string>HOME</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnNewPost">
+           <property name="text">
+            <string>New Post</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnNotifications">
+           <property name="text">
+            <string>Notifications</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnInbox">
+           <property name="text">
+            <string>Inbox</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>793</width>
+     <height>33</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
